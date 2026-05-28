@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Interactivo de JavaScript - 30 Ejercicios Resueltos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            margin: 0;
+            padding: 20px;
+            color: #eee;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #ccc;
+        }
+        
+        /* Navegación de ejercicios */
+        .nav-ejercicios {
+            background: #0f0f23;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .btn-ejercicio {
+            background: #2a2a4a;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-ejercicio:hover {
+            background: #f7971e;
+            transform: scale(1.05);
+        }
+        
+        .btn-ejercicio.activo {
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+        
+        /* Contenido principal */
+        .contenido-principal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 900px) {
+            .contenido-principal {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Panel izquierdo - Explicación */
+        .panel-explicacion {
+            background: #0f0f23;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #2a2a4a;
+        }
+        
+        .titulo-ejercicio {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #ffd200;
+        }
+        
+        .enunciado {
+            background: #1a1a3e;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #f7971e;
+        }
+        
+        .paso {
+            background: #1a1a3e;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .paso:hover {
+            background: #252550;
+            transform: translateX(5px);
+        }
+        
+        .paso.activo {
+            border-left-color: #f7971e;
+            background: #252550;
+        }
+        
+        .paso-titulo {
+            font-weight: bold;
+            color: #ffd200;
+        }
+        
+        .paso-explicacion {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #ccc;
+            display: none;
+        }
+        
+        .paso.activo .paso-explicacion {
+            display: block;
+        }
+        
+        /* Panel derecho - Código y consola */
+        .panel-codigo {
+            background: #0f0f23;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #2a2a4a;
+        }
+        
+        .editor {
+            background: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .editor-header {
+            background: #2d2d2d;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #444;
+        }
+        
+        .editor-header span {
+            font-family: monospace;
+            font-size: 0.8rem;
+        }
+        
+        .btn-ejecutar {
+            background: #28a745;
+            border: none;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .btn-ejecutar:hover {
+            background: #218838;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border: none;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            padding: 15px;
+            resize: vertical;
+            outline: none;
+        }
+        
+        .consola {
+            background: #0a0a0a;
+            border-radius: 8px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        
+        .consola-header {
+            background: #2d2d2d;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid #444;
+        }
+        
+        .consola-contenido {
+            background: #0a0a0a;
+            color: #0f0;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            padding: 12px;
+            min-height: 150px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        
+        .btn-limpiar {
+            background: #6c757d;
+            border: none;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin-left: 10px;
+        }
+        
+        .error {
+            color: #ff6b6b;
+        }
+        
+        .success {
+            color: #51cf66;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #2a2a4a;
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1a1a3e;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #f7971e;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📖 JavaScript: 30 Ejercicios Resueltos</h1>
+        <p>Tutorial interactivo con explicaciones paso a paso | Haz clic en cada paso para ver la explicación</p>
+    </div>
+    
+    <div class="nav-ejercicios" id="navEjercicios">
+        <!-- Los botones se generan con JS -->
+    </div>
+    
+    <div class="contenido-principal">
+        <!-- Panel izquierdo: Explicación -->
+        <div class="panel-explicacion" id="panelExplicacion">
+            <div class="titulo-ejercicio" id="tituloEjercicio">Ejercicio 1</div>
+            <div class="enunciado" id="enunciadoEjercicio"></div>
+            <div id="pasosContainer"></div>
+        </div>
+        
+        <!-- Panel derecho: Código y consola -->
+        <div class="panel-codigo">
+            <div class="editor">
+                <div class="editor-header">
+                    <span>📝 Código JavaScript (puedes modificarlo)</span>
+                    <button class="btn-ejecutar" onclick="ejecutarCodigo()">▶ Ejecutar</button>
+                </div>
+                <textarea id="codigoEditor" spellcheck="false"></textarea>
+            </div>
+            <div class="consola">
+                <div class="consola-header">
+                    <span>📟 Consola de salida</span>
+                    <button class="btn-limpiar" onclick="limpiarConsola()">🗑 Limpiar</button>
+                </div>
+                <div class="consola-contenido" id="consola"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        💡 Los pasos muestran la explicación "como en un video". Puedes modificar el código y ejecutarlo.
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // DATOS DE LOS 30 EJERCICIOS (Enunciados y pasos explicativos)
+    // ============================================================
+    
+    const ejercicios = [
+        { // 1
+            titulo: "Ejercicio 1: Saludo personalizado",
+            enunciado: "Declara una variable 'nombre' y otra 'edad'. Muestra en consola: 'Hola, me llamo [nombre] y tengo [edad] años'.",
+            pasos: [
+                { titulo: "Paso 1: Declarar variables", explicacion: "Usamos 'let' para declarar variables que pueden cambiar. También podríamos usar 'const' si los valores fueran fijos. Ejemplo: let nombre = 'Ana'; let edad = 22;" },
+                { titulo: "Paso 2: Mostrar con concatenación", explicacion: "Podemos usar el operador + para concatenar strings y variables: console.log('Hola, me llamo ' + nombre + ' y tengo ' + edad + ' años');" },
+                { titulo: "Paso 3: Usar template strings (mejor práctica)", explicacion: "Con backticks (`) y ${} podemos insertar variables directamente: console.log(`Hola, me llamo ${nombre} y tengo ${edad} años`); Es más legible y menos propenso a errores." }
+            ],
+            codigoBase: `// Ejercicio 1: Saludo personalizado
+let nombre = "Ana";
+let edad = 22;
+console.log(\`Hola, me llamo \${nombre} y tengo \${edad} años\`);`
+        },
+        { // 2
+            titulo: "Ejercicio 2: Área de un rectángulo",
+            enunciado: "Pide al usuario la base y altura de un rectángulo. Calcula el área. Si algún valor es negativo, muestra error.",
+            pasos: [
+                { titulo: "Paso 1: Obtener entrada del usuario", explicacion: "Usamos prompt() para pedir datos. prompt retorna un string, por eso usamos parseFloat() para convertir a número." },
+                { titulo: "Paso 2: Validar datos", explicacion: "Verificamos si los valores son números válidos (isNaN) y si son positivos. Si no, mostramos mensaje de error." },
+                { titulo: "Paso 3: Calcular y mostrar área", explicacion: "Multiplicamos base por altura y mostramos el resultado con console.log o alert." }
+            ],
+            codigoBase: `// Ejercicio 2: Área de un rectángulo
+let base = parseFloat(prompt("Ingrese la base:"));
+let altura = parseFloat(prompt("Ingrese la altura:"));
+
+if (isNaN(base) || isNaN(altura) || base <= 0 || altura <= 0) {
+    console.log("Error: La base y altura deben ser números positivos.");
+} else {
+    let area = base * altura;
+    console.log(\`El área del rectángulo es \${area}\`);
+}`
+        },
+        { // 3
+            titulo: "Ejercicio 3: Número par o impar",
+            enunciado: "Recibe un número entero e indica si es par o impar usando el operador módulo (%)",
+            pasos: [
+                { titulo: "Paso 1: Leer el número", explicacion: "parseInt() convierte el string a entero." },
+                { titulo: "Paso 2: Usar el operador módulo", explicacion: "n % 2 === 0 significa que es par (residuo cero)." },
+                { titulo: "Paso 3: Mostrar resultado", explicacion: "Usamos if-else para mostrar el mensaje correspondiente." }
+            ],
+            codigoBase: `// Ejercicio 3: Número par o impar
+let numero = parseInt(prompt("Ingrese un número entero:"));
+
+if (numero % 2 === 0) {
+    console.log(\`El número \${numero} es par\`);
+} else {
+    console.log(\`El número \${numero} es impar\`);
+}`
+        },
+        { // 4
+            titulo: "Ejercicio 4: Clasificación de calificaciones",
+            enunciado: "Convierte una nota numérica (0-100) en letra: A (90-100), B (80-89), C (70-79), D (60-69), F (<60)",
+            pasos: [
+                { titulo: "Paso 1: Leer la nota", explicacion: "Usamos parseFloat() para permitir decimales." },
+                { titulo: "Paso 2: Estructura if-else if", explicacion: "Evaluamos rangos de mayor a menor para mayor claridad." },
+                { titulo: "Paso 3: Validar rango inválido", explicacion: "Agregamos un else final para notas fuera de 0-100." }
+            ],
+            codigoBase: `// Ejercicio 4: Clasificación de calificaciones
+let nota = parseFloat(prompt("Ingrese la nota (0-100):"));
+
+if (nota >= 90 && nota <= 100) {
+    console.log("Calificación: A");
+} else if (nota >= 80) {
+    console.log("Calificación: B");
+} else if (nota >= 70) {
+    console.log("Calificación: C");
+} else if (nota >= 60) {
+    console.log("Calificación: D");
+} else if (nota >= 0) {
+    console.log("Calificación: F");
+} else {
+    console.log("Nota inválida");
+}`
+        },
+        { // 5
+            titulo: "Ejercicio 5: Días de la semana con switch",
+            enunciado: "Pide un número del 1 al 7 y muestra el día correspondiente (1=Lunes, 7=Domingo).",
+            pasos: [
+                { titulo: "Paso 1: Leer el número", explicacion: "Convertir a entero." },
+                { titulo: "Paso 2: Usar switch", explicacion: "Cada case corresponde a un número. El break evita que continúe al siguiente case." },
+                { titulo: "Paso 3: default para valores inválidos", explicacion: "Si el número no está entre 1 y 7, se ejecuta el default." }
+            ],
+            codigoBase: `// Ejercicio 5: Días de la semana
+let num = parseInt(prompt("Ingrese un número del 1 al 7:"));
+
+switch(num) {
+    case 1: console.log("Lunes"); break;
+    case 2: console.log("Martes"); break;
+    case 3: console.log("Miércoles"); break;
+    case 4: console.log("Jueves"); break;
+    case 5: console.log("Viernes"); break;
+    case 6: console.log("Sábado"); break;
+    case 7: console.log("Domingo"); break;
+    default: console.log("Número inválido");
+}`
+        },
+        { // 6
+            titulo: "Ejercicio 6: Descuento con operador ternario",
+            enunciado: "Si compras más de 10 unidades de un producto de $100, recibe 10% descuento. Calcula el precio final.",
+            pasos: [
+                { titulo: "Paso 1: Leer unidades", explicacion: "Solicitar cantidad." },
+                { titulo: "Paso 2: Aplicar operador ternario", explicacion: "condición ? valor_si_true : valor_si_false. Es un if compacto." },
+                { titulo: "Paso 3: Mostrar resultado", explicacion: "Calcular precio total con o sin descuento." }
+            ],
+            codigoBase: `// Ejercicio 6: Descuento con ternario
+let unidades = parseInt(prompt("Ingrese cantidad de unidades:"));
+let precioUnitario = 100;
+let precioTotal = unidades * precioUnitario * (unidades > 10 ? 0.9 : 1);
+console.log(\`Precio total: $\${precioTotal}\`);`
+        },
+        { // 7
+            titulo: "Ejercicio 7: Conversión Celsius a Fahrenheit",
+            enunciado: "Solicita grados Celsius y convierte a Fahrenheit usando la fórmula F = C × 9/5 + 32",
+            pasos: [
+                { titulo: "Paso 1: Leer Celsius", explicacion: "parseFloat para permitir decimales." },
+                { titulo: "Paso 2: Aplicar fórmula", explicacion: "F = C * 9/5 + 32" },
+                { titulo: "Paso 3: Mostrar con 2 decimales", explicacion: "Usamos toFixed(2) para formatear la salida." }
+            ],
+            codigoBase: `// Ejercicio 7: Conversión de temperaturas
+let celsius = parseFloat(prompt("Ingrese temperatura en °C:"));
+let fahrenheit = celsius * 9/5 + 32;
+console.log(\`\${celsius}°C equivalen a \${fahrenheit.toFixed(2)}°F\`);`
+        },
+        { // 8
+            titulo: "Ejercicio 8: Comparación de tres números",
+            enunciado: "Recibe tres números e indica cuál es el mayor. Si hay empate, menciónalo.",
+            pasos: [
+                { titulo: "Paso 1: Leer los tres números", explicacion: "Tres llamadas a prompt." },
+                { titulo: "Paso 2: Encontrar el mayor", explicacion: "Comparamos secuencialmente." },
+                { titulo: "Paso 3: Verificar empates", explicacion: "Contamos cuántos alcanzan el máximo." }
+            ],
+            codigoBase: `// Ejercicio 8: El mayor de tres números
+let a = parseFloat(prompt("Primer número:"));
+let b = parseFloat(prompt("Segundo número:"));
+let c = parseFloat(prompt("Tercer número:"));
+
+let mayor = Math.max(a, b, c);
+let repeticiones = 0;
+if (a === mayor) repeticiones++;
+if (b === mayor) repeticiones++;
+if (c === mayor) repeticiones++;
+
+if (repeticiones > 1) {
+    console.log(\`El mayor es \${mayor} (hay empate)\`);
+} else {
+    console.log(\`El mayor es \${mayor}\`);
+}`
+        },
+        { // 9
+            titulo: "Ejercicio 9: Calculadora simple",
+            enunciado: "Pide dos números y un operador (+, -, *, /). Realiza la operación correspondiente.",
+            pasos: [
+                { titulo: "Paso 1: Leer datos", explicacion: "Dos números y un operador (string)." },
+                { titulo: "Paso 2: Estructura if-else o switch", explicacion: "Evaluamos el operador y ejecutamos la operación correspondiente." },
+                { titulo: "Paso 3: Manejar división entre cero", explicacion: "Validar si el divisor es 0 antes de dividir." }
+            ],
+            codigoBase: `// Ejercicio 9: Calculadora simple
+let a = parseFloat(prompt("Primer número:"));
+let b = parseFloat(prompt("Segundo número:"));
+let op = prompt("Operador (+, -, *, /):");
+
+let resultado;
+switch(op) {
+    case '+': resultado = a + b; break;
+    case '-': resultado = a - b; break;
+    case '*': resultado = a * b; break;
+    case '/': 
+        if (b === 0) resultado = "Error: división entre cero";
+        else resultado = a / b;
+        break;
+    default: resultado = "Operador inválido";
+}
+console.log(\`\${a} \${op} \${b} = \${resultado}\`);`
+        },
+        { // 10
+            titulo: "Ejercicio 10: Año bisiesto",
+            enunciado: "Determina si un año es bisiesto (divisible por 4, no por 100, a menos que también sea divisible por 400)",
+            pasos: [
+                { titulo: "Paso 1: Leer año", explicacion: "parseInt." },
+                { titulo: "Paso 2: Aplicar lógica combinada", explicacion: "(año % 4 === 0 && año % 100 !== 0) || (año % 400 === 0)" },
+                { titulo: "Paso 3: Mostrar resultado", explicacion: "Usar if-else con la condición booleana." }
+            ],
+            codigoBase: `// Ejercicio 10: Año bisiesto
+let año = parseInt(prompt("Ingrese un año:"));
+let esBisiesto = (año % 4 === 0 && año % 100 !== 0) || (año % 400 === 0);
+if (esBisiesto) {
+    console.log(\`\${año} es bisiesto\`);
+} else {
+    console.log(\`\${año} no es bisiesto\`);
+}`
+        },
+        { // 11
+            titulo: "Ejercicio 11: Suma de 1 a N (bucle for)",
+            enunciado: "Calcula la suma de todos los enteros desde 1 hasta N usando un bucle for.",
+            pasos: [
+                { titulo: "Paso 1: Leer N", explicacion: "Número entero positivo." },
+                { titulo: "Paso 2: Inicializar acumulador", explicacion: "let suma = 0;" },
+                { titulo: "Paso 3: Bucle for", explicacion: "for(let i=1; i<=N; i++) { suma += i; }" }
+            ],
+            codigoBase: `// Ejercicio 11: Suma de 1 a N
+let N = parseInt(prompt("Ingrese N:"));
+let suma = 0;
+for(let i = 1; i <= N; i++) {
+    suma += i;
+}
+console.log(\`La suma de 1 a \${N} es \${suma}\`);`
+        },
+        { // 12
+            titulo: "Ejercicio 12: Tabla de multiplicar",
+            enunciado: "Muestra la tabla de multiplicar de un número del 1 al 10.",
+            pasos: [
+                { titulo: "Paso 1: Leer número", explicacion: "parseInt." },
+                { titulo: "Paso 2: Bucle del 1 al 10", explicacion: "for(let i=1; i<=10; i++)" },
+                { titulo: "Paso 3: Mostrar cada línea", explicacion: "console.log(\`\${n} x \${i} = \${n*i}\`);" }
+            ],
+            codigoBase: `// Ejercicio 12: Tabla de multiplicar
+let n = parseInt(prompt("Ingrese un número:"));
+for(let i = 1; i <= 10; i++) {
+    console.log(\`\${n} x \${i} = \${n * i}\`);
+}`
+        },
+        { // 13
+            titulo: "Ejercicio 13: Adivina el número (while)",
+            enunciado: "Genera un número aleatorio entre 1 y 100. El usuario adivina con pistas de 'más alto' o 'más bajo'.",
+            pasos: [
+                { titulo: "Paso 1: Generar número aleatorio", explicacion: "Math.random() retorna entre 0 y 1. Math.floor() redondea." },
+                { titulo: "Paso 2: Bucle while", explicacion: "Se repite hasta que acierte." },
+                { titulo: "Paso 3: Contar intentos", explicacion: "Incrementamos un contador en cada iteración." }
+            ],
+            codigoBase: `// Ejercicio 13: Adivina el número
+const secreto = Math.floor(Math.random() * 100) + 1;
+let intentos = 0;
+let adivinado = false;
+
+while(!adivinado) {
+    let num = parseInt(prompt("Adivina el número (1-100):"));
+    intentos++;
+    if(num === secreto) {
+        console.log(\`¡Correcto! Lo adivinaste en \${intentos} intentos\`);
+        adivinado = true;
+    } else if(num < secreto) {
+        console.log("Más alto");
+    } else {
+        console.log("Más bajo");
+    }
+}`
+        },
+        { // 14
+            titulo: "Ejercicio 14: Números primos hasta N",
+            enunciado: "Muestra todos los números primos desde 2 hasta N.",
+            pasos: [
+                { titulo: "Paso 1: Bucle externo", explicacion: "for(let i=2; i<=N; i++)" },
+                { titulo: "Paso 2: Verificar primalidad", explicacion: "Bucle interno desde 2 hasta raíz cuadrada de i." },
+                { titulo: "Paso 3: Almacenar y mostrar", explicacion: "Usar array y join para mostrar." }
+            ],
+            codigoBase: `// Ejercicio 14: Números primos hasta N
+let N = parseInt(prompt("Ingrese N:"));
+let primos = [];
+
+for(let i = 2; i <= N; i++) {
+    let esPrimo = true;
+    for(let j = 2; j <= Math.sqrt(i); j++) {
+        if(i % j === 0) {
+            esPrimo = false;
+            break;
+        }
+    }
+    if(esPrimo) primos.push(i);
+}
+console.log(\`Primos hasta \${N}: \${primos.join(", ")}\`);`
+        },
+        { // 15
+            titulo: "Ejercicio 15: Invertir un arreglo",
+            enunciado: "Crea un arreglo con 5 números y muestra el arreglo invertido.",
+            pasos: [
+                { titulo: "Paso 1: Crear arreglo", explicacion: "Usar un bucle para pedir 5 números." },
+                { titulo: "Paso 2: Método reverse()", explicacion: "array.reverse() invierte el arreglo in-place." },
+                { titulo: "Paso 3: Versión manual", explicacion: "Bucle for desde el final al inicio." }
+            ],
+            codigoBase: `// Ejercicio 15: Invertir arreglo
+let numeros = [];
+for(let i = 0; i < 5; i++) {
+    numeros.push(parseFloat(prompt(\`Número \${i+1}:\`)));
+}
+let invertido = [...numeros].reverse();
+console.log(\`Original: [\${numeros.join(", ")}]\`);
+console.log(\`Invertido: [\${invertido.join(", ")}]\`);`
+        },
+        { // 16
+            titulo: "Ejercicio 16: Filtrar números pares",
+            enunciado: "Crea una función que reciba un arreglo y devuelva solo los números pares.",
+            pasos: [
+                { titulo: "Paso 1: Definir función", explicacion: "function filtrarPares(arr) { ... }" },
+                { titulo: "Paso 2: Usar filter()", explicacion: "arr.filter(num => num % 2 === 0)" },
+                { titulo: "Paso 3: Versión manual", explicacion: "Bucle for y push." }
+            ],
+            codigoBase: `// Ejercicio 16: Filtrar pares
+function filtrarPares(arreglo) {
+    return arreglo.filter(num => num % 2 === 0);
+}
+let numeros = [1,2,3,4,5,6,7,8,9,10];
+console.log(\`Pares: \${filtrarPares(numeros)}\`);`
+        },
+        { // 17
+            titulo: "Ejercicio 17: Factorial recursivo",
+            enunciado: "Calcula el factorial de un número usando recursividad.",
+            pasos: [
+                { titulo: "Paso 1: Definir caso base", explicacion: "Si n===0 o n===1, retornar 1." },
+                { titulo: "Paso 2: Paso recursivo", explicacion: "return n * factorial(n-1);" },
+                { titulo: "Paso 3: Validar entrada", explicacion: "No hay factorial para negativos." }
+            ],
+            codigoBase: `// Ejercicio 17: Factorial recursivo
+function factorial(n) {
+    if(n < 0) return "No definido para negativos";
+    if(n === 0 || n === 1) return 1;
+    return n * factorial(n-1);
+}
+let num = parseInt(prompt("Número:"));
+console.log(\`Factorial de \${num} es \${factorial(num)}\`);`
+        },
+        { // 18
+            titulo: "Ejercicio 18: Promedio con do-while",
+            enunciado: "Ingresa calificaciones hasta que se ingrese un valor vacío. Muestra promedio, máxima y mínima.",
+            pasos: [
+                { titulo: "Paso 1: Usar do-while", explicacion: "Se ejecuta al menos una vez." },
+                { titulo: "Paso 2: Acumular valores", explicacion: "Suma, contador, máximo, mínimo." },
+                { titulo: "Paso 3: Mostrar resultados", explicacion: "Calcular promedio." }
+            ],
+            codigoBase: `// Ejercicio 18: Promedio con do-while
+let calificaciones = [];
+let entrada;
+do {
+    entrada = prompt("Ingrese calificación (vacío para terminar):");
+    if(entrada !== null && entrada !== "") {
+        let nota = parseFloat(entrada);
+        if(!isNaN(nota)) calificaciones.push(nota);
+    }
+} while(entrada !== null && entrada !== "");
+
+if(calificaciones.length > 0) {
+    let suma = calificaciones.reduce((a,b) => a+b, 0);
+    let max = Math.max(...calificaciones);
+    let min = Math.min(...calificaciones);
+    console.log(\`Promedio: \${(suma/calificaciones.length).toFixed(2)}\`);
+    console.log(\`Máxima: \${max}, Mínima: \${min}\`);
+}`
+        },
+        { // 19
+            titulo: "Ejercicio 19: Conversor de unidades con funciones",
+            enunciado: "Crea funciones para convertir: metros a pies, kg a libras, Celsius a Fahrenheit.",
+            pasos: [
+                { titulo: "Paso 1: Definir funciones", explicacion: "Cada conversión en una función." },
+                { titulo: "Paso 2: Menú principal", explicacion: "switch para seleccionar conversión." },
+                { titulo: "Paso 3: Mostrar resultado", explicacion: "Llamar a la función correspondiente." }
+            ],
+            codigoBase: `// Ejercicio 19: Conversor de unidades
+function m_a_pies(m) { return m * 3.28084; }
+function kg_a_libras(kg) { return kg * 2.20462; }
+function c_a_f(c) { return c * 9/5 + 32; }
+
+let opcion = prompt("1: Metros a pies\\n2: Kg a libras\\n3: °C a °F");
+let valor = parseFloat(prompt("Valor:"));
+let resultado;
+switch(opcion) {
+    case '1': resultado = m_a_pies(valor); break;
+    case '2': resultado = kg_a_libras(valor); break;
+    case '3': resultado = c_a_f(valor); break;
+    default: resultado = "Opción inválida";
+}
+console.log(\`Resultado: \${resultado}\`);`
+        },
+        { // 20
+            titulo: "Ejercicio 20: Búsqueda en arreglo",
+            enunciado: "Busca un nombre en un arreglo y muestra su posición.",
+            pasos: [
+                { titulo: "Paso 1: Arreglo de nombres", explicacion: "Ejemplo: ['Ana','Luis','Carlos']" },
+                { titulo: "Paso 2: indexOf()", explicacion: "array.indexOf(buscar) retorna -1 si no existe." },
+                { titulo: "Paso 3: Búsqueda manual", explicacion: "Bucle for comparando." }
+            ],
+            codigoBase: `// Ejercicio 20: Búsqueda en arreglo
+let nombres = ["Ana","Luis","Carlos","María","José"];
+let buscar = prompt("Nombre a buscar:");
+let pos = nombres.indexOf(buscar);
+if(pos !== -1) {
+    console.log(\`\${buscar} está en posición \${pos}\`);
+} else {
+    console.log(\`\${buscar} no encontrado\`);
+}`
+        },
+        { // 21
+            titulo: "Ejercicio 21: Map, filter, reduce",
+            enunciado: "Dado [1,2,3,4,5,6,7,8,9,10], filtra pares, eleva al cuadrado y suma.",
+            pasos: [
+                { titulo: "Paso 1: filter()", explicacion: "num => num % 2 === 0" },
+                { titulo: "Paso 2: map()", explicacion: "num => num ** 2" },
+                { titulo: "Paso 3: reduce()", explicacion: "(acum, actual) => acum + actual, 0" }
+            ],
+            codigoBase: `// Ejercicio 21: map, filter, reduce
+let numeros = [1,2,3,4,5,6,7,8,9,10];
+let resultado = numeros
+    .filter(n => n % 2 === 0)
+    .map(n => n ** 2)
+    .reduce((a,b) => a + b, 0);
+console.log(\`Suma de cuadrados de pares: \${resultado}\`);`
+        },
+        { // 22
+            titulo: "Ejercicio 22: Manejo de errores (try-catch)",
+            enunciado: "Crea una función dividir(a,b) que lance error si b===0. Captúralo.",
+            pasos: [
+                { titulo: "Paso 1: Definir función con throw", explicacion: "if(b===0) throw new Error('msg')" },
+                { titulo: "Paso 2: Llamar dentro de try", explicacion: "try { dividir(a,b) }" },
+                { titulo: "Paso 3: Capturar error", explicacion: "catch(error) { console.log(error.message) }" }
+            ],
+            codigoBase: `// Ejercicio 22: Manejo de errores
+function dividir(a,b) {
+    if(b === 0) throw new Error("No se puede dividir entre cero");
+    return a/b;
+}
+try {
+    let a = 10, b = 0;
+    console.log(dividir(a,b));
+} catch(error) {
+    console.log(\`Error: \${error.message}\`);
+}`
+        },
+        { // 23
+            titulo: "Ejercicio 23: Ordenamiento personalizado",
+            enunciado: "Ordena un arreglo de objetos (nombre, edad) por edad ascendente, luego por nombre.",
+            pasos: [
+                { titulo: "Paso 1: Función comparadora", explicacion: "sort((a,b) => a.edad - b.edad)" },
+                { titulo: "Paso 2: Orden combinado", explicacion: "Si edades iguales, comparar nombres con localeCompare" },
+                { titulo: "Paso 3: Mostrar resultado", explicacion: "console.log(arregloOrdenado)" }
+            ],
+            codigoBase: `// Ejercicio 23: Ordenamiento personalizado
+let personas = [
+    {nombre:"Ana", edad:25}, {nombre:"Luis", edad:22},
+    {nombre:"Carlos", edad:25}, {nombre:"Beatriz", edad:30}
+];
+personas.sort((a,b) => {
+    if(a.edad !== b.edad) return a.edad - b.edad;
+    return a.nombre.localeCompare(b.nombre);
+});
+console.log(personas);`
+        },
+        { // 24
+            titulo: "Ejercicio 24: Clase CuentaBancaria",
+            enunciado: "Define una clase con propiedades privadas (#saldo) y métodos depositar/retirar.",
+            pasos: [
+                { titulo: "Paso 1: Definir clase", explicacion: "class CuentaBancaria { }" },
+                { titulo: "Paso 2: Propiedades privadas", explicacion: "#saldo; #titular;" },
+                { titulo: "Paso 3: Métodos", explicacion: "depositar(cantidad) { if(cantidad>0) this.#saldo+=cantidad }" }
+            ],
+            codigoBase: `// Ejercicio 24: Clase CuentaBancaria
+class CuentaBancaria {
+    #saldo;
+    constructor(titular, saldoInicial=0) {
+        this.#titular = titular;
+        this.#saldo = saldoInicial;
+    }
+    depositar(cant) {
+        if(cant > 0) this.#saldo += cant;
+    }
+    retirar(cant) {
+        if(cant > 0 && cant <= this.#saldo) this.#saldo -= cant;
+        else console.log("Saldo insuficiente");
+    }
+    getSaldo() { return this.#saldo; }
+}
+let cuenta = new CuentaBancaria("Ana", 1000);
+cuenta.depositar(500);
+cuenta.retirar(200);
+console.log(\`Saldo: \${cuenta.getSaldo()}\`);`
+        },
+        { // 25
+            titulo: "Ejercicio 25: Closure (contador privado)",
+            enunciado: "Crea una función crearContador() que retorne métodos incrementar, decrementar, valor.",
+            pasos: [
+                { titulo: "Paso 1: Variable privada", explicacion: "let contador = valorInicial;" },
+                { titulo: "Paso 2: Retornar objeto con funciones", explicacion: "return { incrementar: function() { contador++ } }" },
+                { titulo: "Paso 3: Cada llamada crea un closure independiente", explicacion: "Las funciones mantienen acceso a su propia variable contador." }
+            ],
+            codigoBase: `// Ejercicio 25: Closure
+function crearContador(valorInicial = 0) {
+    let contador = valorInicial;
+    return {
+        incrementar: () => ++contador,
+        decrementar: () => --contador,
+        valor: () => contador
+    };
+}
+let c = crearContador(10);
+c.incrementar();
+c.incrementar();
+console.log(c.valor()); // 12`
+        },
+        { // 26
+            titulo: "Ejercicio 26: Cajero automático",
+            enunciado: "Simula un cajero con saldo inicial $1000, menú: consultar, depositar, retirar, salir.",
+            pasos: [
+                { titulo: "Paso 1: Variables de estado", explicacion: "let saldo = 1000; let opcion;" },
+                { titulo: "Paso 2: Bucle do-while", explicacion: "Se repite hasta que opción sea 'salir'" },
+                { titulo: "Paso 3: switch para cada operación", explicacion: "Validar que no se retire más del saldo." }
+            ],
+            codigoBase: `// Ejercicio 26: Cajero automático
+let saldo = 1000;
+let opcion;
+do {
+    opcion = prompt("1:Consultar 2:Depositar 3:Retirar 4:Salir");
+    switch(opcion) {
+        case '1': console.log(\`Saldo: $\${saldo}\`); break;
+        case '2': let dep = parseFloat(prompt("Monto:")); if(dep>0) saldo+=dep; break;
+        case '3': let ret = parseFloat(prompt("Monto:")); if(ret>0 && ret<=saldo) saldo-=ret; break;
+    }
+} while(opcion !== '4');
+console.log("Gracias");`
+        },
+        { // 27
+            titulo: "Ejercicio 27: Lista de tareas (To-Do)",
+            enunciado: "CRUD de tareas: agregar, listar, completar, eliminar.",
+            pasos: [
+                { titulo: "Paso 1: Arreglo de tareas", explicacion: "let tareas = []; cada tarea: {id, descripcion, completada}" },
+                { titulo: "Paso 2: Funciones CRUD", explicacion: "agregar, listar, completar, eliminar" },
+                { titulo: "Paso 3: Menú interactivo", explicacion: "do-while con opciones." }
+            ],
+            codigoBase: `// Ejercicio 27: Lista de tareas (simplificado)
+let tareas = [];
+let id = 1;
+function agregar(desc) { tareas.push({id: id++, desc, comp: false}); }
+function listar() { tareas.forEach(t => console.log(\`\${t.comp?'✓':'◻'} \${t.id}: \${t.desc}\`)); }
+agregar("Estudiar JS");
+agregar("Hacer ejercicio");
+listar();`
+        },
+        { // 28
+            titulo: "Ejercicio 28: Análisis de texto",
+            enunciado: "Analiza un texto: palabras, caracteres sin espacios, palabra más larga, frecuencias.",
+            pasos: [
+                { titulo: "Paso 1: Dividir en palabras", explicacion: "texto.trim().split(/\\s+/)" },
+                { titulo: "Paso 2: Calcular métricas", explicacion: "length, replace(/\\s/g,'').length, reduce para más larga" },
+                { titulo: "Paso 3: Frecuencias", explicacion: "Objeto donde la clave es la palabra y el valor el contador." }
+            ],
+            codigoBase: `// Ejercicio 28: Análisis de texto
+let texto = prompt("Ingrese texto:");
+let palabras = texto.trim().split(/\\s+/);
+let masLarga = palabras.reduce((a,b) => a.length>=b.length ? a : b, "");
+console.log(\`Palabras: \${palabras.length}\`);
+console.log(\`Caracteres sin espacios: \${texto.replace(/\\s/g,'').length}\`);
+console.log(\`Palabra más larga: \${masLarga}\`);`
+        },
+        { // 29
+            titulo: "Ejercicio 29: Piedra, papel o tijera",
+            enunciado: "Juego contra la computadora, tres rondas, muestra ganador final.",
+            pasos: [
+                { titulo: "Paso 1: Función para jugada aleatoria", explicacion: "Math.random() * 3" },
+                { titulo: "Paso 2: Reglas del juego", explicacion: "Comparar jugadas para determinar ganador." },
+                { titulo: "Paso 3: Marcador", explicacion: "Contar victorias del usuario y la computadora." }
+            ],
+            codigoBase: `// Ejercicio 29: Piedra, papel o tijera (una ronda)
+let opciones = ["piedra","papel","tijera"];
+let usuario = prompt("piedra, papel o tijera:").toLowerCase();
+let compu = opciones[Math.floor(Math.random()*3)];
+if(usuario === compu) console.log("Empate");
+else if((usuario==="piedra" && compu==="tijera") ||
+        (usuario==="papel" && compu==="piedra") ||
+        (usuario==="tijera" && compu==="papel"))
+    console.log("Ganaste!");
+else console.log("Perdiste!");
+console.log(\`Computadora eligió: \${compu}\`);`
+        },
+        { // 30
+            titulo: "Ejercicio 30: Generador de contraseñas",
+            enunciado: "Genera una contraseña aleatoria de longitud N con mayúsculas, minúsculas, números y símbolos.",
+            pasos: [
+                { titulo: "Paso 1: Conjunto de caracteres", explicacion: "let chars = 'ABCDE...abcde...012...!@#...'" },
+                { titulo: "Paso 2: Bucle for", explicacion: "for(let i=0; i<longitud; i++) { resultado += chars[randomIndex] }" },
+                { titulo: "Paso 3: Evaluar fortaleza", explicacion: "Basado en longitud y variedad." }
+            ],
+            codigoBase: `// Ejercicio 30: Generador de contraseñas
+function generarContraseña(longitud) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+    let pass = "";
+    for(let i = 0; i < longitud; i++) {
+        pass += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return pass;
+}
+console.log(generarContraseña(12));`
+        }
+    ];
+    
+    // ============================================================
+    // LÓGICA DE LA INTERFAZ
+    // ============================================================
+    
+    let ejercicioActual = 0;
+    let consolaOriginalLog = console.log;
+    let consolaOutput = [];
+    
+    function limpiarConsola() {
+        consolaOutput = [];
+        actualizarConsola();
+    }
+    
+    function actualizarConsola() {
+        const consolaDiv = document.getElementById('consola');
+        consolaDiv.innerHTML = consolaOutput.map(line => 
+            `<div>${escapeHtml(line)}</div>`
+        ).join('');
+        // Auto-scroll al final
+        consolaDiv.scrollTop = consolaDiv.scrollHeight;
+    }
+    
+    function escapeHtml(text) {
+        return text.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    function ejecutarCodigo() {
+        // Limpiar salida anterior
+        consolaOutput = [];
+        // Redefinir console.log
+        console.log = function(...args) {
+            consolaOutput.push(args.map(arg => {
+                if(typeof arg === 'object') return JSON.stringify(arg);
+                return String(arg);
+            }).join(' '));
+            actualizarConsola();
+        };
+        
+        // Redefinir prompt para simular entrada (para entornos web)
+        const originalPrompt = window.prompt;
+        window.prompt = function(message) {
+            let valor = originalPrompt(message);
+            consolaOutput.push(`[entrada] ${message}: ${valor}`);
+            actualizarConsola();
+            return valor;
+        };
+        
+        try {
+            // Obtener código del editor
+            let codigo = document.getElementById('codigoEditor').value;
+            // Ejecutar código (usando Function para evitar eval directo)
+            const ejecutar = new Function(codigo);
+            ejecutar();
+        } catch(error) {
+            console.log(`%cError: ${error.message}`, 'color: #ff6b6b');
+        } finally {
+            // Restaurar console.log y prompt
+            console.log = consolaOriginalLog;
+            window.prompt = originalPrompt;
+        }
+    }
+    
+    function cargarEjercicio(indice) {
+        ejercicioActual = indice;
+        const ejercicio = ejercicios[indice];
+        
+        // Actualizar título y enunciado
+        document.getElementById('tituloEjercicio').textContent = ejercicio.titulo;
+        document.getElementById('enunciadoEjercicio').innerHTML = `<strong>📌 Enunciado:</strong><br>${ejercicio.enunciado}`;
+        
+        // Generar pasos
+        const pasosContainer = document.getElementById('pasosContainer');
+        pasosContainer.innerHTML = '';
+        ejercicio.pasos.forEach((paso, i) => {
+            const pasoDiv = document.createElement('div');
+            pasoDiv.className = 'paso';
+            if(i === 0) pasoDiv.classList.add('activo');
+            pasoDiv.innerHTML = `
+                <div class="paso-titulo">${paso.titulo}</div>
+                <div class="paso-explicacion">${paso.explicacion}</div>
+            `;
+            pasoDiv.onclick = () => {
+                // Remover activo de todos
+                document.querySelectorAll('.paso').forEach(p => p.classList.remove('activo'));
+                pasoDiv.classList.add('activo');
+            };
+            pasosContainer.appendChild(pasoDiv);
+        });
+        
+        // Actualizar editor de código
+        document.getElementById('codigoEditor').value = ejercicio.codigoBase;
+        
+        // Limpiar consola
+        limpiarConsola();
+        
+        // Actualizar botón activo en navegación
+        document.querySelectorAll('.btn-ejercicio').forEach((btn, idx) => {
+            if(idx === indice) btn.classList.add('activo');
+            else btn.classList.remove('activo');
+        });
+    }
+    
+    function generarNavegacion() {
+        const nav = document.getElementById('navEjercicios');
+        nav.innerHTML = '';
+        ejercicios.forEach((ej, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'btn-ejercicio';
+            btn.textContent = `${idx+1}`;
+            btn.title = ej.titulo;
+            btn.onclick = () => cargarEjercicio(idx);
+            nav.appendChild(btn);
+        });
+    }
+    
+    // Inicializar
+    generarNavegacion();
+    cargarEjercicio(0);
+    
+    // Resaltar sintaxis básica al cargar (opcional)
+    function simpleHighlight() {
+        // No se implementa highlight completo para no complicar, pero se puede agregar
+    }
+</script>
+</body>
+</html>
